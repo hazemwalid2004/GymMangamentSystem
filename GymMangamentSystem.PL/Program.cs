@@ -1,3 +1,4 @@
+using GymManagmentSystem.BLL;
 using GymManagmentSystem.BLL.Services.Classes;
 using GymManagmentSystem.BLL.Services.Interfaces;
 using GymManagmentSystem.DAL.DbContexts;
@@ -24,6 +25,9 @@ namespace GymMangamentSystem.PL
             builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
            // builder.Services.AddScoped<IPlanRepository, MocRepository>();
            // builder.Services.AddScoped<IPlanRepository, PlanRepository>();
+           builder.Services.AddScoped<IUnitOfWork,UnitOfWork > ();
+            builder.Services.AddScoped<ISessionRepository, SessionRepository>();
+            builder.Services.AddAutoMapper(m => m.AddProfile(new MappingProfies()));
             #endregion
             var app = builder.Build();
 
