@@ -184,7 +184,6 @@ namespace GymManagmentSystem.DAL.Migrations
                         .HasColumnType("varchar");
 
                     b.Property<string>("photo")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");

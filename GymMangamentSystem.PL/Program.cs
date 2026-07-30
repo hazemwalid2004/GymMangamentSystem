@@ -1,3 +1,5 @@
+using GymManagmentSystem.BLL.Services.Classes;
+using GymManagmentSystem.BLL.Services.Interfaces;
 using GymManagmentSystem.DAL.DbContexts;
 using GymManagmentSystem.DAL.Repositories.Classes;
 using GymManagmentSystem.DAL.Repositories.Interfaces;
@@ -14,12 +16,14 @@ namespace GymMangamentSystem.PL
             // Add services to the container.
             builder.Services.AddControllersWithViews();
             #region Services
+            builder.Services.AddScoped<IMemberService, MemberService>();
             builder.Services.AddDbContext<GymDbContext>(options =>
             {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
             });
+            builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
            // builder.Services.AddScoped<IPlanRepository, MocRepository>();
-            builder.Services.AddScoped<IPlanRepository, PlanRepository>();
+           // builder.Services.AddScoped<IPlanRepository, PlanRepository>();
             #endregion
             var app = builder.Build();
 
